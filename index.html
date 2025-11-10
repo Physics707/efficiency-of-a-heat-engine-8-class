@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>КПД теплового двигателя — конспект</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            base: "#0b1220",
+            card: "#0f1a2b",
+            cyanNeon: "#22d3ee",
+            blueNeon: "#60a5fa",
+          },
+          boxShadow: {
+            neon: "0 0 20px rgba(34,211,238,.35), 0 0 40px rgba(96,165,250,.25)",
+            neonSm: "0 0 12px rgba(34,211,238,.35)",
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- MathJax v3 -->
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <style>
+    /* Небольшие улучшения UI */
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: 1px solid rgba(96,165,250,.25);
+      backdrop-filter: blur(4px);
+    }
+    .neon-border {
+      box-shadow: 0 0 0 1px rgba(96,165,250,.35), 0 0 18px rgba(34,211,238,.28);
+    }
+    .image-box img {
+      /* страхуемся от «гигантских» изображений */
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .glow:hover {
+      box-shadow: 0 0 18px rgba(34,211,238,.35), 0 0 36px rgba(96,165,250,.30);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+
+<body class="min-h-dvh bg-base text-slate-100 selection:bg-cyan-400/30 selection:text-white">
+  <header class="sticky top-0 z-10 bg-base/80 backdrop-blur border-b border-blue-400/20">
+    <div class="mx-auto max-w-6xl px-4 py-4 flex items-center justify-between">
+      <h1 class="text-xl md:text-2xl font-semibold tracking-tight text-cyanNeon drop-shadow-[0_0_18px_rgba(34,211,238,0.5)]">
+        Коэффициент полезного действия теплового двигателя
+      </h1>
+      <span class="text-xs md:text-sm text-slate-300">Физика • 9&nbsp;класс</span>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 py-6 space-y-6">
+    <!-- Цели урока -->
+    <section class="card rounded-2xl p-5 md:p-6 shadow-neon">
+      <h2 class="text-lg font-semibold text-blueNeon mb-3">Ожидаемые результаты</h2>
+      <ul class="list-disc pl-6 space-y-1 text-slate-200/90">
+        <li>объяснять физический смысл КПД;</li>
+        <li>записывать формулы КПД реальной и идеальной (по Карно) тепловых машин;</li>
+        <li>решать расчётные задачи на КПД, работу и теплоту.</li>
+      </ul>
+    </section>
+
+    <!-- Теория: КПД -->
+    <section class="card rounded-2xl p-5 md:p-6 shadow-neon glow transition">
+      <h2 class="text-lg font-semibold text-blueNeon mb-4">I. КПД теплового двигателя</h2>
+      <p class="mb-3 text-slate-200/90">
+        Тепловая машина получает теплоту $Q_1$ от нагревателя и отдаёт теплоту $Q_2$ холодильнику.
+        Полезная работа за цикл: $A = Q_1 - Q_2$. Тогда коэффициент полезного действия:
+      </p>
+      <div class="rounded-xl neon-border p-4 md:p-5 my-3">
+        <p class="text-center text-xl md:text-2xl text-cyanNeon font-semibold">
+          $$\eta = \frac{A}{Q_1}\cdot 100\% = \frac{Q_1 - Q_2}{Q_1}\cdot 100\%.$$
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-4 mt-5">
+        <!-- мини-таблица -->
+        <div class="rounded-xl p-4 border border-blue-400/30">
+          <h3 class="font-semibold text-blueNeon mb-2">Примерные КПД реальных ДВС</h3>
+          <table class="w-full text-sm">
+            <thead class="text-slate-300/90">
+              <tr><th class="text-left py-1">Тип</th><th class="text-right py-1">КПД, %</th></tr>
+            </thead>
+            <tbody class="text-slate-200/90">
+              <tr class="border-t border-blue-400/10"><td class="py-1">Бензиновый</td><td class="py-1 text-right">20–35</td></tr>
+              <tr class="border-t border-blue-400/10"><td class="py-1">Дизельный</td><td class="py-1 text-right">30–45</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- место для рисунка 65 -->
+        <figure class="rounded-xl p-3 border border-blue-400/30">
+          <div class="image-box w-full max-w-[560px] h-[300px] mx-auto bg-black/30 rounded-lg flex items-center justify-center">
+            <!-- ВСТАВЬТЕ ПУТЬ К ФОТО: например src="Рис.65.JPG" -->
+            <img src="Рис.65.JPG" alt="Рис. 65. Двигатель Ванкеля" />
+          </div>
+          <figcaption class="text-center text-xs mt-2 text-slate-300/80">Рис. 65. Двигатель Ванкеля</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Идеальная машина (Карно) -->
+    <section class="card rounded-2xl p-5 md:p-6 shadow-neon glow transition">
+      <h2 class="text-lg font-semibold text-blueNeon mb-4">II. КПД идеальной тепловой машины (Карно)</h2>
+      <p class="mb-3 text-slate-200/90">
+        Максимально возможный КПД тепловой машины, работающей между нагревателем с температурой $T_1$ и холодильником с температурой $T_2$ (в кельвинах),
+        даёт формула Карно:
+      </p>
+      <div class="rounded-xl neon-border p-4 md:p-5 my-3">
+        <p class="text-center text-xl md:text-2xl text-cyanNeon font-semibold">
+          $$\eta_\text{идеал}=\left(1-\frac{T_2}{T_1}\right)\cdot 100\%.$$
+        </p>
+      </div>
+      <ul class="list-disc pl-6 space-y-1 text-slate-200/90">
+        <li>$\eta_\text{идеал}$ никогда не достигает 100 %, т.к. $T_2$ не может быть равна абсолютному нулю.</li>
+        <li>Повышение $T_1$ и снижение $T_2$ увеличивают КПД, но технически ограничены.</li>
+      </ul>
+
+      <div class="grid md:grid-cols-2 gap-4 mt-5">
+        <!-- место для рисунка 66 -->
+        <figure class="rounded-xl p-3 border border-blue-400/30">
+          <div class="image-box w-full max-w-[560px] h-[300px] mx-auto bg-black/30 rounded-lg flex items-center justify-center">
+            <!-- ВСТАВЬТЕ ПУТЬ К ФОТО: например src="Рис.66.JPG" -->
+            <img src="Рис.66.JPG" alt="Рис. 66. Устройство двигателя Ванкеля" />
+          </div>
+          <figcaption class="text-center text-xs mt-2 text-slate-300/80">Рис. 66. Устройство двигателя Ванкеля</figcaption>
+        </figure>
+
+        <div class="rounded-xl p-4 border border-blue-400/30">
+          <h3 class="font-semibold text-blueNeon mb-2">Пути повышения эффективности</h3>
+          <ul class="list-disc pl-6 space-y-1 text-slate-200/90">
+            <li>теплоизоляция и снижение потерь на трение;</li>
+            <li>наддув, точное смесеобразование, рециркуляция выхлопа;</li>
+            <li>использование альтернативных силовых установок.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Современный транспорт -->
+    <section class="card rounded-2xl p-5 md:p-6 shadow-neon glow transition">
+      <h2 class="text-lg font-semibold text-blueNeon mb-4">III. Современные решения</h2>
+
+      <div class="grid md:grid-cols-2 gap-4">
+        <!-- место для рисунка 67 -->
+        <figure class="rounded-xl p-3 border border-blue-400/30">
+          <div class="image-box w-full max-w-[560px] h-[280px] mx-auto bg-black/30 rounded-lg flex items-center justify-center">
+            <!-- ВСТАВЬТЕ ПУТЬ К ФОТО: например src="Рис.67.JPG" -->
+            <img src="Рис.67.JPG" alt="Рис. 67. Электромобиль Nissan Leaf заряжается от розетки 220 В" />
+          </div>
+          <figcaption class="text-center text-xs mt-2 text-slate-300/80">Рис. 67. Электромобиль заряжается от розетки 220 В</figcaption>
+        </figure>
+
+        <!-- место для рисунка 68 -->
+        <figure class="rounded-xl p-3 border border-blue-400/30">
+          <div class="image-box w-full max-w-[560px] h-[280px] mx-auto bg-black/30 rounded-lg flex items-center justify-center">
+            <!-- ВСТАВЬТЕ ПУТЬ К ФОТО: например src="Рис.68.JPG" -->
+            <img src="Рис.68.JPG" alt="Рис. 68. Электромобиль на солнечной батарее" />
+          </div>
+          <figcaption class="text-center text-xs mt-2 text-slate-300/80">Рис. 68. Электромобиль на солнечной батарее</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ЗАДАЧИ -->
+    <section class="card rounded-2xl p-5 md:p-6 shadow-neon">
+      <h2 class="text-lg font-semibold text-blueNeon mb-4">Задачи</h2>
+      <ol class="space-y-5 list-decimal pl-6">
+        <!-- 1 -->
+        <li class="space-y-3">
+          <p class="text-slate-200/90">
+            Определите КПД двигателя трактора, которому для выполнения работы $18{,}9\ \text{МДж}$ потребовалось $1{,}5\ \text{кг}$ дизельного топлива.
+            (Уточните теплоту сгорания $q$ по справочнику, обычно $q\approx 42\ \text{МДж/кг}$.)
+          </p>
+          <button class="reveal-btn glow transition px-4 py-2 rounded-xl bg-cyan-500/10 text-cyanNeon border border-cyan-400/40 hover:bg-cyan-500/20 hover:shadow-neonSm">
+            Показать решение
+          </button>
+          <div class="solution hidden rounded-xl border border-blue-400/30 p-4">
+            <p>
+              Теплота, полученная двигателем: $Q_1 = q m \approx 42\cdot 1{,}5 = 63\ \text{МДж}$.<br/>
+              КПД: $\eta=\dfrac{A}{Q_1}\cdot 100\%=\dfrac{18{,}9}{63}\cdot 100\%\approx 30\%$.
+            </p>
+          </div>
+        </li>
+
+        <!-- 2 -->
+        <li class="space-y-3">
+          <p class="text-slate-200/90">
+            КПД теплового двигателя $40\%$. Газ получил от нагревателя $5\ \text{кДж}$ теплоты.
+            Чему равна работа двигателя? Какое количество теплоты потеряно?
+          </p>
+          <button class="reveal-btn glow transition px-4 py-2 rounded-xl bg-cyan-500/10 text-cyanNeon border border-cyan-400/40 hover:bg-cyan-500/20 hover:shadow-neonSm">
+            Показать решение
+          </button>
+          <div class="solution hidden rounded-xl border border-blue-400/30 p-4">
+            <p>
+              $\eta=\dfrac{A}{Q_1}=0{,}40 \Rightarrow A=0{,}40\cdot 5=2{,}0\ \text{кДж}$.<br/>
+              Потери тепла: $Q_2=Q_1-A=5-2=3\ \text{кДж}$.
+            </p>
+          </div>
+        </li>
+
+        <!-- 3 -->
+        <li class="space-y-3">
+          <p class="text-slate-200/90">
+            За $3\ \text{ч}$ пробега автомобиль (КПД $25\%$) израсходовал $35\ \text{л}$ бензина.
+            Какую среднюю мощность развивал двигатель? Примите $q_\text{бенз}\approx 44\ \text{МДж/кг}$, $\rho\approx 0{,}74\ \text{кг/л}$.
+          </p>
+          <button class="reveal-btn glow transition px-4 py-2 rounded-xl bg-cyan-500/10 text-cyanNeon border border-cyan-400/40 hover:bg-cyan-500/20 hover:shadow-neonSm">
+            Показать решение
+          </button>
+          <div class="solution hidden rounded-xl border border-blue-400/30 p-4">
+            <p>
+              Масса топлива $m=\rho V=0{,}74\cdot 35\approx 25{,}9\ \text{кг}$. Теплота $Q_1=qm\approx 44\cdot 25{,}9\approx 1{,}139\cdot 10^3\ \text{МДж}=1{,}139\cdot 10^9\ \text{Дж}$.<br/>
+              Полезная работа $A=\eta Q_1=0{,}25\cdot 1{,}139\cdot 10^9\approx 2{,}85\cdot 10^8\ \text{Дж}$.<br/>
+              Время $t=3\ \text{ч}=10\,800\ \text{с}$. Мощность $\bar P = A/t \approx \dfrac{2{,}85\cdot 10^8}{1{,}08\cdot 10^4}\approx 2{,}64\cdot 10^4\ \text{Вт}=26{,}4\ \text{кВт}$.
+            </p>
+          </div>
+        </li>
+
+        <!-- 4 -->
+        <li class="space-y-3">
+          <p class="text-slate-200/90">
+            Каков КПД идеальной паровой машины, если пар поступает в турбину при температуре $480^\circ\text{C}$,
+            а выходит при $28^\circ\text{C}$? Ответ в процентах.
+          </p>
+          <button class="reveal-btn glow transition px-4 py-2 rounded-xl bg-cyan-500/10 text-cyanNeon border border-cyan-400/40 hover:bg-cyan-500/20 hover:shadow-neonSm">
+            Показать решение
+          </button>
+          <div class="solution hidden rounded-xl border border-blue-400/30 p-4">
+            <p>
+              Переводим в кельвины: $T_1=480+273=753\ \text{К}$, $T_2=28+273=301\ \text{К}$.<br/>
+              $$\eta_\text{идеал}=\left(1-\frac{T_2}{T_1}\right)\cdot 100\%=\left(1-\frac{301}{753}\right)\cdot 100\%\approx 60\%.$$
+            </p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+  </main>
+
+  <footer class="mx-auto max-w-6xl px-4 py-8 text-center text-xs text-slate-400">
+    Учитель физики: Кунгозин Даулет Багдашұлы
+  </footer>
+
+  <!-- JS: раскрытие решений + перерисовка формул -->
+  <script type="module">
+    const buttons = document.querySelectorAll('.reveal-btn');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const box = btn.nextElementSibling;
+        box.classList.toggle('hidden');
+        // Перерисовать формулы внутри открытого блока
+        if (!box.classList.contains('hidden') && window.MathJax?.typesetPromise) {
+          await MathJax.typesetPromise([box]);
+        }
+        btn.textContent = box.classList.contains('hidden') ? 'Показать решение' : 'Скрыть решение';
+      });
+    });
+  </script>
+</body>
+</html>
